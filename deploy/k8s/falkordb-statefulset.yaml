@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: falkordb
+  namespace: ontology
+spec:
+  clusterIP: None # headless: stable identity for the StatefulSet
+  selector:
+    app: falkordb
+  ports:
+    - port: 6379
+      targetPort: 6379
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: falkordb
+  namespace: ontology
+spec:
+  serviceName: falkordb
+  replicas: 1
+  selector:
+    matchLabels:
+      app: falkordb
+  template:
+    metadata:
+      labels:
+        app: falkordb
+    spec:
+      containers:
+        - name: falkordb
+          image: falkordb/falkordb-server:v4.22.5
+          env:
+            - name: REDIS_ARGS
+              valueFrom:
+                secretKeyRef:
+                  name: ontology-secrets
+                  key: falkordb-redis-args # "--requirepass … --appendonly yes"
+            - name: FALKORDB_PASSWORD # used by the readiness probe
+              valueFrom:
+                secretKeyRef:
+                  name: ontology-secrets
+                  key: falkordb-password
+          ports:
+            - containerPort: 6379
+          volumeMounts:
+            # FalkorDB persists at /var/lib/falkordb/data — NOT /data.
+            - name: data
+              mountPath: /var/lib/falkordb/data
+          readinessProbe:
+            exec:
+              command: ["redis-cli", "-p", "6379", "-a", "$(FALKORDB_PASSWORD)", "--no-auth-warning", "PING"]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi

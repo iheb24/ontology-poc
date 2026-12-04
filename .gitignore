@@ -1,0 +1,25 @@
+# Secrets — only *.example placeholders are committed
+.env
+.env.local
+.env.server
+.env.cloud
+!.env*.example
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.uv/
+dist/
+
+# Test / tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data — FalkorDB / Qdrant data lives in docker volumes or here, never committed
+data/
+
+# OS
+.DS_Store

@@ -1,0 +1,99 @@
+# GPU server profile — OVERRIDE for docker-compose.yml on a Linux GPU host.
+#
+# Usage:
+#   cp .env.server.example .env.server   # set real passwords first
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml \
+#     --env-file .env.server up -d
+#
+# Differences from the local profile are configuration only: server-grade
+# FalkorDB (auth + AOF), CUDA vLLM instead of host vllm-metal, TEI containers
+# instead of in-process ONNX. Nothing GPU-facing is published on a port.
+# NOTE: vllm-openai and TEI images are left on :latest for the PoC — pin them
+# after the first server deploy.
+
+services:
+  falkordb:
+    # Align major version with docker-compose.yml (falkordb/falkordb:6.2.1) when
+    # deploying to a Linux GPU host so local and server share the same engine.
+    image: falkordb/falkordb-server:v4.22.5 # server-only variant, no Browser
+    environment:
+      REDIS_ARGS: "--requirepass ${FALKORDB_PASSWORD:?set in .env.server} --appendonly yes"
+    ports:
+      - "127.0.0.1:6379:6379" # localhost only — never expose on public interfaces
+    volumes:
+      - falkordb-data:/var/lib/falkordb/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6379", "-a", "${FALKORDB_PASSWORD}", "--no-auth-warning", "PING"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    restart: unless-stopped
+    command:
+      - --model
+      - ${LLM_MODEL}
+      - --max-model-len
+      - "8192"
+      - --gpu-memory-utilization
+      - "0.85"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    expose:
+      - "8000" # compose-network only
+
+  embed-tei:
+    image: ghcr.io/huggingface/text-embeddings-inference:latest
+    restart: unless-stopped
+    command: ["--model-id", "BAAI/bge-small-en-v1.5"]
+    expose:
+      - "80"
+
+  rerank-tei:
+    image: ghcr.io/huggingface/text-embeddings-inference:latest
+    restart: unless-stopped
+    command: ["--model-id", "BAAI/bge-reranker-base"]
+    expose:
+      - "80"
+
+  api:
+    env_file: .env.server
+    environment:
+      FALKORDB_HOST: falkordb
+      FALKORDB_PASSWORD: ${FALKORDB_PASSWORD:?set in .env.server}
+      QDRANT_URL: http://qdrant:6333
+      API_HOST: 0.0.0.0
+      OPENAI_BASE_URL: http://vllm:8000/v1
+      EMBEDDER_BACKEND: tei_http
+      RERANKER_BACKEND: tei_http
+      EMBED_TEI_URL: http://embed-tei:80
+      RERANK_TEI_URL: http://rerank-tei:80
+    depends_on:
+      falkordb:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      vllm:
+        condition: service_started
+      embed-tei:
+        condition: service_started
+      rerank-tei:
+        condition: service_started
+
+  ingest:
+    env_file: .env.server
+    environment:
+      FALKORDB_HOST: falkordb
+      FALKORDB_PASSWORD: ${FALKORDB_PASSWORD:?set in .env.server}
+      QDRANT_URL: http://qdrant:6333
+      OPENAI_BASE_URL: http://vllm:8000/v1
+      EMBEDDER_BACKEND: tei_http
+      RERANKER_BACKEND: tei_http
+      EMBED_TEI_URL: http://embed-tei:80
+      RERANK_TEI_URL: http://rerank-tei:80

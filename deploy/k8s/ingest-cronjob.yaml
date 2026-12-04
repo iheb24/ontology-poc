@@ -1,0 +1,37 @@
+# Re-ingestion as a CronJob. The corpus itself is NOT in this skeleton —
+# mount it from a PVC or bake it into a job image, and adjust the schedule.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ontology-ingest
+  namespace: ontology
+spec:
+  schedule: "17 3 * * *" # nightly at 03:17
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: ingest
+              image: ontology-poc:local
+              command: ["ontology", "ingest", "/corpus"]
+              envFrom:
+                - configMapRef:
+                    name: ontology-config
+                - secretRef:
+                    name: ontology-secrets
+              env:
+                - name: FALKORDB_HOST
+                  value: falkordb.ontology.svc.cluster.local
+                - name: QDRANT_URL
+                  value: http://qdrant.ontology.svc.cluster.local:6333
+              volumeMounts:
+                - name: corpus
+                  mountPath: /corpus
+                  readOnly: true
+          volumes:
+            - name: corpus
+              persistentVolumeClaim:
+                claimName: ontology-corpus # provided by your platform

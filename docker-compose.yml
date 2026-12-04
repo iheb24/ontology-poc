@@ -1,0 +1,77 @@
+name: ontology
+
+# Local dev profile: FalkorDB with Browser UI, Qdrant, API.
+# The LLM runs host-native (vllm-metal); containers reach it via
+# host.containers.internal / host.docker.internal (mapped below).
+
+services:
+  falkordb:
+    image: falkordb/falkordb:6.2.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:3000:3000" # FalkorDB Browser
+    volumes:
+      # FalkorDB persists at /var/lib/falkordb/data — NOT /data.
+      - falkordb-data:/var/lib/falkordb/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6379", "PING"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+  api:
+    build: .
+    image: ontology-poc:local
+    restart: unless-stopped
+    env_file: .env.local
+    environment:
+      FALKORDB_HOST: falkordb
+      QDRANT_URL: http://qdrant:6333
+      API_HOST: 0.0.0.0
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8080:8080" # localhost only — never a public interface
+    volumes:
+      # Persist the FastEmbed model cache across container rebuilds.
+      - fastembed-cache:/root/.cache
+    depends_on:
+      falkordb:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+  ingest:
+    image: ontology-poc:local
+    profiles: ["ingest"]
+    env_file: .env.local
+    environment:
+      FALKORDB_HOST: falkordb
+      QDRANT_URL: http://qdrant:6333
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./corpus:/app/corpus:ro
+      - fastembed-cache:/root/.cache
+    command: ["ontology", "ingest", "corpus"]
+    depends_on:
+      falkordb:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+volumes:
+  falkordb-data:
+  qdrant-data:
+  fastembed-cache:

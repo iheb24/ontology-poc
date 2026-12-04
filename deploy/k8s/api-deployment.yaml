@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ontology-api
+  namespace: ontology
+spec:
+  type: ClusterIP # internal only — never a public inference/API endpoint
+  selector:
+    app: ontology-api
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ontology-api
+  namespace: ontology
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ontology-api
+  template:
+    metadata:
+      labels:
+        app: ontology-api
+    spec:
+      containers:
+        - name: api
+          image: ontology-poc:local # build once, push to your registry, pin by digest
+          envFrom:
+            - configMapRef:
+                name: ontology-config # the .env.cloud non-secret keys
+            - secretRef:
+                name: ontology-secrets # passwords / API keys
+          env:
+            - name: FALKORDB_HOST
+              value: falkordb.ontology.svc.cluster.local
+            - name: QDRANT_URL
+              value: http://qdrant.ontology.svc.cluster.local:6333
+            - name: API_HOST
+              value: "0.0.0.0"
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
