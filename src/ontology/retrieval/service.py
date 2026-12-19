@@ -102,6 +102,7 @@ class Retriever:
         embedder: Embedder | None = None,
         reranker: Reranker | None = None,
         llm: OpenAICompatibleLLM | None = None,
+        use_curated_aliases: bool = True,
     ) -> None:
         self._settings = settings
         self._graph = graph or FalkorGraphStore(settings)
@@ -109,6 +110,7 @@ class Retriever:
         self._embedder = embedder or build_embedder(settings)
         self._reranker = reranker or build_reranker(settings)
         self._llm = llm or OpenAICompatibleLLM(settings)
+        self._use_curated_aliases = use_curated_aliases
 
     def search(self, request: SearchRequest) -> SearchResponse:
         total_start = time.perf_counter()
@@ -123,7 +125,11 @@ class Retriever:
             stage = time.perf_counter()
             graph_entities = self._graph.list_entities()
             id_to_name = dict(graph_entities)
-            aliases = build_alias_table(graph_entities)
+            aliases = (
+                build_alias_table(graph_entities)
+                if self._use_curated_aliases
+                else build_alias_table(graph_entities, base={})
+            )
             entity_ids = link_entities(request.query, aliases=aliases)
             latency["link"] = _elapsed_ms(stage)
             if entity_ids:
@@ -215,34 +221,7 @@ class Retriever:
 
     def answer(self, request: ChatRequest) -> ChatResponse:
         search = self.search(SearchRequest(query=request.message, mode=request.mode))
-        if search.abstained:
-            return ChatResponse(
-                answer="I don't have enough reliable information to answer that.",
-                mode=request.mode,
-                abstained=True,
-                latency_ms=search.latency_ms,
-            )
-
-        labels = [f"{p.chunk.source_uri}#{p.chunk.index}" for p in search.passages]
-        evidence = "\n\n".join(
-            f"[{label}] {p.chunk.text}" for label, p in zip(labels, search.passages)
-        )
-        prompt = f"Question: {request.message}\n\nPassages:\n{evidence}"
-        if search.graph_paths:
-            prompt += "\n\nGraph paths:\n" + "\n".join(search.graph_paths)
-
-        stage = time.perf_counter()
-        answer_text = self._llm.chat(system=_ANSWER_SYSTEM, message=prompt)
-        latency = dict(search.latency_ms)
-        latency["answer"] = _elapsed_ms(stage)
-        latency["total"] = round(latency["total"] + latency["answer"], 2)
-        return ChatResponse(
-            answer=answer_text,
-            mode=request.mode,
-            citations=labels,
-            abstained=False,
-            latency_ms=latency,
-        )
+        return answer_from_search(search, request.message, self._llm)
 
     def _select_relevant_paths(
         self,
@@ -329,3 +308,36 @@ class Retriever:
                 score = passage.score
             boosted.append(ScoredPassage(chunk=passage.chunk, score=score))
         return sorted(boosted, key=lambda passage: passage.score, reverse=True)
+
+
+def answer_from_search(
+    search: SearchResponse,
+    message: str,
+    llm: OpenAICompatibleLLM,
+) -> ChatResponse:
+    if search.abstained:
+        return ChatResponse(
+            answer="I don't have enough reliable information to answer that.",
+            mode=search.mode,
+            abstained=True,
+            latency_ms=search.latency_ms,
+        )
+
+    labels = [f"{p.chunk.source_uri}#{p.chunk.index}" for p in search.passages]
+    evidence = "\n\n".join(f"[{label}] {p.chunk.text}" for label, p in zip(labels, search.passages))
+    prompt = f"Question: {message}\n\nPassages:\n{evidence}"
+    if search.graph_paths:
+        prompt += "\n\nGraph paths:\n" + "\n".join(search.graph_paths)
+
+    stage = time.perf_counter()
+    answer_text = llm.chat(system=_ANSWER_SYSTEM, message=prompt)
+    latency = dict(search.latency_ms)
+    latency["answer"] = _elapsed_ms(stage)
+    latency["total"] = round(latency["total"] + latency["answer"], 2)
+    return ChatResponse(
+        answer=answer_text,
+        mode=search.mode,
+        citations=labels,
+        abstained=False,
+        latency_ms=latency,
+    )

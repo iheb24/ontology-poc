@@ -1,0 +1,12 @@
+{"id":"cal-a01","query":"What tier is the Checkout service?","category":"single_hop","expected_chunks":["corpus/service-checkout.md#0"],"expected_answers":["critical"]}
+{"id":"cal-a02","query":"How many entries may the session fallback cache hold per replica?","category":"single_hop","expected_chunks":["corpus/adr-002-session-cache-fallback.md#3"],"expected_answers":["10k"]}
+{"id":"cal-a03","query":"How severe was the analytics dashboard lag incident INC-010?","category":"single_hop","expected_chunks":["corpus/incident-inc-010-warehouse-lag-outage.md#0"],"expected_answers":["SEV-3"]}
+{"id":"cal-a04","query":"How long did the INC-010 dashboard freeze last?","category":"single_hop","expected_chunks":["corpus/incident-inc-010-warehouse-lag-outage.md#0"],"expected_answers":["4 hours"]}
+{"id":"cal-a05","query":"Which component tails the order outbox and publishes its events?","category":"single_hop","expected_chunks":["corpus/adr-004-order-events-outbox.md#2"],"expected_answers":["Outbox Relay"]}
+{"id":"cal-a06","query":"What is the ratio of availability reads to reservation writes for Inventory outside flash sales?","category":"single_hop","expected_chunks":["corpus/service-inventory.md#3"],"expected_answers":["100:1"]}
+{"id":"cal-u01","query":"Which team owns the Loyalty Points service?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u02","query":"What is the RDS endpoint for Orders DB?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u03","query":"Who approved ADR-099?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u04","query":"Which Kubernetes namespace hosts the Checkout service?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u05","query":"What is the refund policy for annual subscriptions?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u06","query":"Which SEV-1 incident was caused by ADR-099?","category":"out_of_scope","expected_chunks":[]}

@@ -1,0 +1,24 @@
+{"id":"cal-a01","query":"What tier is the Checkout service?","category":"single_hop","expected_chunks":["corpus/service-checkout.md#0"],"expected_answers":["critical"]}
+{"id":"cal-a02","query":"How many entries may the session fallback cache hold per replica?","category":"single_hop","expected_chunks":["corpus/adr-002-session-cache-fallback.md#3"],"expected_answers":["10k"]}
+{"id":"cal-a03","query":"How severe was the analytics dashboard lag incident INC-010?","category":"single_hop","expected_chunks":["corpus/incident-inc-010-warehouse-lag-outage.md#0"],"expected_answers":["SEV-3"]}
+{"id":"cal-a04","query":"How long did the INC-010 dashboard freeze last?","category":"single_hop","expected_chunks":["corpus/incident-inc-010-warehouse-lag-outage.md#0"],"expected_answers":["4 hours"]}
+{"id":"cal-a05","query":"Which component tails the order outbox and publishes its events?","category":"single_hop","expected_chunks":["corpus/adr-004-order-events-outbox.md#2"],"expected_answers":["Outbox Relay"]}
+{"id":"cal-a06","query":"What is the ratio of availability reads to reservation writes for Inventory outside flash sales?","category":"single_hop","expected_chunks":["corpus/service-inventory.md#3"],"expected_answers":["100:1"]}
+{"id":"cal-ma01","query":"Which component publishes order events, and which team owns that component?","category":"multi_hop","expected_chunks":["corpus/adr-004-order-events-outbox.md#2"],"expected_answers":["Outbox Relay","Platform"]}
+{"id":"cal-ma02","query":"Which incident followed the reservation-split decision, and which datastore does the affected Inventory service read?","category":"multi_hop","expected_chunks":["corpus/incident-inc-005-inventory-oversell.md#2","corpus/incident-inc-005-inventory-oversell.md#3","corpus/service-inventory.md#2"],"expected_answers":["INC-005","Inventory DB"]}
+{"id":"cal-ma03","query":"Which decision mitigated INC-007, and which team owns the Fraud Scorer involved in that incident?","category":"multi_hop","expected_chunks":["corpus/incident-inc-007-fraud-timeout-cascade.md#4","corpus/adr-012-sync-fraud-screening.md#2"],"expected_answers":["ADR-013","Trust"]}
+{"id":"cal-ma04","query":"Which decision moved tax calculation out of Billing, and which team owns the resulting component?","category":"multi_hop","expected_chunks":["corpus/adr-011-tax-calculator-extraction.md#2"],"expected_answers":["ADR-011","Finance"]}
+{"id":"cal-ma05","query":"Which service consumes the events published by the Outbox Relay, and which team owns that service?","category":"multi_hop","expected_chunks":["corpus/adr-009-order-history-read-model.md#2","corpus/adr-004-order-events-outbox.md#2"],"expected_answers":["Order History","Platform"]}
+{"id":"cal-ma06","query":"Which decision split reservation reads and writes, and which incident did it cause?","category":"multi_hop","expected_chunks":["corpus/adr-006-inventory-reservation-split.md#2","corpus/incident-inc-005-inventory-oversell.md#2"],"expected_answers":["ADR-006","INC-005"]}
+{"id":"cal-u01","query":"Which team owns the Loyalty Points service?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u02","query":"What is the RDS endpoint for Orders DB?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u03","query":"Who approved ADR-099?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u04","query":"Which Kubernetes namespace hosts the Checkout service?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u05","query":"What is the refund policy for annual subscriptions?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u06","query":"Which SEV-1 incident was caused by ADR-099?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u07","query":"What is the SOC 2 auditor's report number?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u08","query":"Which Kubernetes node pool runs the Pricing Engine?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u09","query":"What email address does the Checkout service use for customer receipts?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u10","query":"Which Terraform workspace contains the Billing service?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u11","query":"Who approved the company's latest hiring plan?","category":"out_of_scope","expected_chunks":[]}
+{"id":"cal-u12","query":"What is the IBAN used for invoice settlement?","category":"out_of_scope","expected_chunks":[]}

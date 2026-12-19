@@ -1,0 +1,12 @@
+datastore_name,engine,monthly_cost_usd,multi_az
+Orders DB,PostgreSQL,9500,true
+Sessions Redis,Redis,4800,true
+Product Catalog DB,PostgreSQL,6200,true
+Inventory DB,PostgreSQL,7100,true
+Notifications Queue,RabbitMQ,2300,false
+Search Index,OpenSearch,8900,true
+Events Stream,Kafka,11000,true
+Ledger DB,PostgreSQL,8700,true
+Carrier Rates DB,Redis,1900,false
+Risk Rules DB,PostgreSQL,5400,false
+Analytics Warehouse,ClickHouse,13500,true

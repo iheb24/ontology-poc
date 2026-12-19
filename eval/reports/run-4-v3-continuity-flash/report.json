@@ -1,0 +1,411 @@
+{
+  "embedding_dimension": 384,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "judge_mode": "ontology_norm",
+  "model": "gemini-3.6-flash",
+  "original_arm": {
+    "ingest_ms": 417917.2,
+    "ingestion": {
+      "chunks": 220,
+      "entities": 235,
+      "extraction_failures": 0,
+      "files": 54,
+      "triples_accepted": 175,
+      "triples_deduplicated": 51,
+      "triples_rejected": 3
+    },
+    "usage": {
+      "answer": {
+        "completion_tokens": 6087,
+        "extraction_attempts": 0,
+        "extraction_failures": 0,
+        "extraction_retries": 0,
+        "prompt_tokens": 22157
+      },
+      "extraction": {
+        "completion_tokens": 24172,
+        "extraction_attempts": 228,
+        "extraction_failures": 0,
+        "extraction_retries": 0,
+        "prompt_tokens": 87841
+      }
+    },
+    "use_curated_aliases": false
+  },
+  "run_id": "20261219t115200z-194d9adc",
+  "schema_version": 1,
+  "sdk_arm": {
+    "add_attribute_backfill": {
+      "chunks_in_scope": 103,
+      "chunks_scanned": 103,
+      "chunks_skipped": 0,
+      "elapsed_s": 97.46930408291519,
+      "llm_calls": 103,
+      "values_filled": 1,
+      "values_skipped": 117
+    },
+    "add_attribute_dry_run": {
+      "chunks_in_scope": 103,
+      "chunks_scanned": 0,
+      "chunks_skipped": 0,
+      "elapsed_s": 0.0,
+      "llm_calls": 0,
+      "values_filled": 0,
+      "values_skipped": 0
+    },
+    "apply_changes": {
+      "added": [
+        {
+          "error": null,
+          "error_type": null,
+          "result": {
+            "chunks_indexed": 4,
+            "document_info": {
+              "metadata": {
+                "loader": "text",
+                "size_bytes": 946,
+                "suffix": ".md"
+              },
+              "path": "sdk_corpus/adr-017-redis-cluster-sharding.md",
+              "uid": "sdk_corpus/adr-017-redis-cluster-sharding.md"
+            },
+            "metadata": {
+              "extraction": {
+                "chunks_attempted": 4,
+                "chunks_skipped": 0,
+                "extraction_failed": false,
+                "failed_chunks": [],
+                "relation_failed_chunks": []
+              },
+              "mention_edges_created": 13,
+              "merged_entities": 0,
+              "pruned": {},
+              "raw_nodes": 7,
+              "raw_relationships": 9
+            },
+            "nodes_created": 7,
+            "relationships_created": 22
+          }
+        }
+      ],
+      "deleted": [
+        {
+          "error": null,
+          "error_type": null,
+          "result": {
+            "chunks_deleted": 4,
+            "document_uid": "sdk_corpus/ops-deploy-freeze.md",
+            "entities_deleted": 4
+          }
+        }
+      ],
+      "modified": [
+        {
+          "error": null,
+          "error_type": null,
+          "result": {
+            "chunks_deleted": 4,
+            "chunks_indexed": 4,
+            "document_info": {
+              "metadata": {
+                "loader": "text",
+                "size_bytes": 865,
+                "suffix": ".md"
+              },
+              "path": "sdk_corpus/service-checkout.md",
+              "uid": "sdk_corpus/service-checkout.md"
+            },
+            "entities_deleted": 0,
+            "metadata": {
+              "cache_stats": {
+                "cached_chunks": 3,
+                "extracted_chunks": 1
+              },
+              "extraction": {
+                "chunks_attempted": 1,
+                "chunks_skipped": 0,
+                "extraction_failed": false,
+                "failed_chunks": [],
+                "relation_failed_chunks": []
+              },
+              "mention_edges_created": 12,
+              "merged_entities": 0,
+              "pruned": {},
+              "raw_nodes": 8,
+              "raw_relationships": 5
+            },
+            "no_op": false,
+            "nodes_created": 8,
+            "relationships_created": 17,
+            "replaced_existing": true
+          }
+        }
+      ]
+    },
+    "cold_start_discovery": null,
+    "finalize_day2": {
+      "chunks_named": 8,
+      "dedup_collisions": [],
+      "dedup_merges_changed": 0,
+      "dedup_pending": 0,
+      "dedup_unresolved": [],
+      "description_summary_failures": [],
+      "descriptions_summarised": 4,
+      "entities_deduplicated": 2,
+      "entities_embedded": 2,
+      "entities_without_a_name": {},
+      "indexes": {
+        "fulltext_Chunk": true,
+        "fulltext_Entity": true,
+        "range_ids": true,
+        "vector_Chunk": true,
+        "vector_Entity": true,
+        "vector_RELATES": true
+      },
+      "judge_calls": 1,
+      "judge_stats": {
+        "agreed_pairs": 0,
+        "candidates": 10,
+        "entities": 2,
+        "judge_calls": 1,
+        "judge_failed": 0,
+        "llm_calls": 0,
+        "llm_failed": 0,
+        "merged": 0,
+        "neighbours": 10,
+        "sets": 8,
+        "unanswered_sets": 0
+      },
+      "mapping_changed": [],
+      "null_stubs_removed": 0,
+      "probable_duplicates": [],
+      "property_conflicts": [],
+      "proposed_mappings": [],
+      "relationships_embedded": 9,
+      "stale_signed_properties": [],
+      "unmerged_name_collisions": {},
+      "unresolved_references": {}
+    },
+    "finalize_initial": {
+      "chunks_named": 218,
+      "dedup_collisions": [],
+      "dedup_merges_changed": 0,
+      "dedup_pending": 0,
+      "dedup_unresolved": [],
+      "description_summary_failures": [],
+      "descriptions_summarised": 23,
+      "entities_deduplicated": 21,
+      "entities_embedded": 165,
+      "entities_without_a_name": {},
+      "indexes": {
+        "fulltext_Chunk": true,
+        "fulltext_Entity": true,
+        "range_ids": true,
+        "vector_Chunk": true,
+        "vector_Entity": true,
+        "vector_RELATES": true
+      },
+      "judge_calls": 1,
+      "judge_stats": {
+        "agreed_pairs": 17,
+        "candidates": 607,
+        "entities": 182,
+        "judge_calls": 1,
+        "judge_failed": 0,
+        "llm_calls": 0,
+        "llm_failed": 0,
+        "merged": 17,
+        "neighbours": 0,
+        "sets": 374,
+        "unanswered_sets": 0
+      },
+      "mapping_changed": [],
+      "null_stubs_removed": 0,
+      "probable_duplicates": [],
+      "property_conflicts": [],
+      "proposed_mappings": [],
+      "relationships_embedded": 122,
+      "stale_signed_properties": [],
+      "unmerged_name_collisions": {
+        "SEV-1": [
+          "incident",
+          "unknown"
+        ],
+        "Teams": [
+          "team",
+          "unknown"
+        ]
+      },
+      "unresolved_references": {}
+    },
+    "ingest_ms": 495389.56,
+    "prose_docs": 52,
+    "surviving_deleted_chunks": 0,
+    "table_ingest": [
+      {
+        "chunks": 11,
+        "document_id": "service_catalog.csv",
+        "edges": 0,
+        "entities": 11,
+        "records": 11,
+        "references": 0
+      },
+      {
+        "chunks": 11,
+        "document_id": "datastore_inventory.csv",
+        "edges": 0,
+        "entities": 11,
+        "records": 11,
+        "references": 0
+      }
+    ]
+  },
+  "sdk_usage": {
+    "dedup_judge": {
+      "attempts": 0,
+      "cached_tokens": null,
+      "completion_tokens": null,
+      "failures": 0,
+      "operations": 0,
+      "prompt_tokens": null,
+      "reasoning_stripped": 0,
+      "reasoning_tokens": null,
+      "retries": 0,
+      "role": "dedup_judge",
+      "track": "api_gemini_flash",
+      "usage_missing": 0
+    },
+    "description_summary": {
+      "attempts": 27,
+      "cached_tokens": null,
+      "completion_tokens": 19645,
+      "failures": 0,
+      "operations": 27,
+      "prompt_tokens": 5928,
+      "reasoning_stripped": 0,
+      "reasoning_tokens": 16722,
+      "retries": 0,
+      "role": "description_summary",
+      "track": "api_gemini_flash",
+      "usage_missing": 0
+    },
+    "extraction": {
+      "attempts": 326,
+      "cached_tokens": null,
+      "completion_tokens": 123182,
+      "failures": 0,
+      "operations": 326,
+      "prompt_tokens": 337838,
+      "reasoning_stripped": 0,
+      "reasoning_tokens": 78807,
+      "retries": 0,
+      "role": "extraction",
+      "track": "api_gemini_flash",
+      "usage_missing": 0
+    },
+    "native_completion": {
+      "attempts": 28,
+      "cached_tokens": null,
+      "completion_tokens": 9240,
+      "failures": 0,
+      "operations": 28,
+      "prompt_tokens": 77031,
+      "reasoning_stripped": 0,
+      "reasoning_tokens": 7573,
+      "retries": 0,
+      "role": "native_completion",
+      "track": "api_gemini_flash",
+      "usage_missing": 0
+    },
+    "query_keyword": {
+      "attempts": 26,
+      "cached_tokens": null,
+      "completion_tokens": 19153,
+      "failures": 0,
+      "operations": 26,
+      "prompt_tokens": 35246,
+      "reasoning_stripped": 0,
+      "reasoning_tokens": 17545,
+      "retries": 0,
+      "role": "query_keyword",
+      "track": "api_gemini_flash",
+      "usage_missing": 0
+    }
+  },
+  "status": "complete",
+  "summary": {
+    "original_graph_continuity": {
+      "by_pillar": {
+        "agentic_toolkit": {
+          "count": 3,
+          "mean_fact_recall": 0.8666666666666667,
+          "mean_latency_ms": 6199.616666666666,
+          "pass_rate": 0.6666666666666666,
+          "passed": 2
+        },
+        "evolution_lifecycle": {
+          "count": 4,
+          "mean_fact_recall": 1.0,
+          "mean_latency_ms": 6287.9225,
+          "pass_rate": 1.0,
+          "passed": 4
+        },
+        "global_cypher": {
+          "count": 5,
+          "mean_fact_recall": 0.7,
+          "mean_latency_ms": 5805.412,
+          "pass_rate": 0.6,
+          "passed": 3
+        },
+        "structured_join": {
+          "count": 4,
+          "mean_fact_recall": 0.875,
+          "mean_latency_ms": 8899.345,
+          "pass_rate": 0.75,
+          "passed": 3
+        }
+      },
+      "pass_rate": 0.75,
+      "passed": 12,
+      "total": 16
+    },
+    "sdk_continuity": {
+      "by_pillar": {
+        "agentic_toolkit": {
+          "citations_grounded": 3,
+          "count": 3,
+          "mean_fact_recall": 1.0,
+          "mean_latency_ms": 15284.506666666668,
+          "pass_rate": 1.0,
+          "passed": 3
+        },
+        "evolution_lifecycle": {
+          "count": 4,
+          "mean_fact_recall": 1.0,
+          "mean_latency_ms": 19741.4875,
+          "pass_rate": 1.0,
+          "passed": 4
+        },
+        "global_cypher": {
+          "count": 5,
+          "mean_fact_recall": 1.0,
+          "mean_latency_ms": 13819.16,
+          "pass_rate": 1.0,
+          "passed": 5
+        },
+        "structured_join": {
+          "count": 4,
+          "mean_fact_recall": 1.0,
+          "mean_latency_ms": 16769.805,
+          "pass_rate": 1.0,
+          "passed": 4
+        }
+      },
+      "pass_rate": 1.0,
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "track": "api_gemini_flash",
+  "use_curated_aliases": false
+}

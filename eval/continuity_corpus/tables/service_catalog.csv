@@ -1,0 +1,12 @@
+service_name,tier,monthly_cost_usd,pci_in_scope,error_budget_remaining_pct
+Checkout,critical,18500,true,18
+Billing,critical,12400,true,62
+Fraud,critical,14200,true,45
+API Gateway,critical,15000,true,78
+Fulfillment,critical,9800,false,54
+Inventory,critical,11200,false,31
+Search,critical,16300,false,67
+Analytics,standard,8400,false,85
+Notifications,standard,4200,false,72
+Order History,standard,6100,false,88
+Recommendations,standard,7900,false,91

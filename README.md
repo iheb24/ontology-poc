@@ -128,3 +128,12 @@ across every multi-hop retrieval metric (hit@5 `0.88` vs `0.84`, MRR `0.79` vs
 (`92%` vs `84%`), with zero single-hop regression (`1.00` hit@5 / `0.97` MRR
 both), `86%` out-of-scope abstention, and `0` extraction failures (`173`
 accepted / `210` rejected triples). Full numbers and history in `eval/reports/`.
+
+## Ontology Evolution and FalkorDB GraphRAG-SDK Benchmark
+
+The `sdk_comparison/` subproject benchmarks `graphrag-sdk==1.7.1` on FalkorDB without modifying root `pyproject.toml` or `uv.lock`. Across four controlled runs, the ontology evolved from bare labels (`v1`) to explicit negative boundaries and directional rules (`v2`), and finally to typed attributes and declarative CSV `TableMapping` definitions (`v3`).
+
+- **Day-1 52-question matrix (`local_openai`, `Qwen3-14B-4bit`, `v2`):** Adding `OntologyNormalizedJudge` dropped deduplication judge prompt tokens from `102,986` to `0`, and subclassing `MultiPathRetrieval` (`src/ontology/sdk_comparison/retrieval_fix.py`) lifted multi-hop `hit@5` from `0.76` to `0.88` (answer accuracy `72%` to `84%`) on the same SDK graph.
+- **Stage-2 16-question Day-2 Continuity (`api_gemini_flash`, `gemini-3.6-flash`, `v3`):** With table-first ingestion, a 6-step `GraphRAGToolkit` budget, and `2048`-token reasoning headroom, `sdk_continuity` scored **`16/16` (`1.00`)** versus **`12/16` (`0.75`)** for the deterministic baseline with curated aliases disabled (`0` errors, `0` retries, `3/3` citation-grounded 5-hop traces, `cached_chunks: 3` on Day-2 doc update, and `0` surviving deleted chunks).
+
+See [docs/GRAPHRAG_SDK_BENCHMARK.md](docs/GRAPHRAG_SDK_BENCHMARK.md) and the latest report at [eval/reports/run-4-v3-continuity-flash/report.md](eval/reports/run-4-v3-continuity-flash/report.md).

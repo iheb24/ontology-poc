@@ -1,0 +1,18 @@
+{
+  "result": {
+    "chunks": 218,
+    "entities": 230,
+    "extraction_failures": 0,
+    "files": 52,
+    "triples_accepted": 178,
+    "triples_deduplicated": 45,
+    "triples_rejected": 158
+  },
+  "usage": {
+    "completion_tokens": 20353,
+    "extraction_attempts": 218,
+    "extraction_failures": 0,
+    "extraction_retries": 0,
+    "prompt_tokens": 70613
+  }
+}

@@ -10,6 +10,7 @@ __pycache__/
 *.pyc
 *.egg-info/
 .venv/
+sdk_comparison/.venv/
 .uv/
 dist/
 
@@ -17,6 +18,9 @@ dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Local planning artifacts
+planning/
 
 # Local data — FalkorDB / Qdrant data lives in docker volumes or here, never committed
 data/

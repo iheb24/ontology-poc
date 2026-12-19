@@ -43,11 +43,15 @@ class IngestPipeline:
         graph: FalkorGraphStore | None = None,
         vector: QdrantVectorStore | None = None,
         embedder: Embedder | None = None,
+        use_curated_aliases: bool = True,
     ) -> None:
         self._graph = graph or FalkorGraphStore(settings)
         self._vector = vector or QdrantVectorStore(settings)
         self._embedder = embedder or build_embedder(settings)
-        self._extractor = FactExtractor(llm or OpenAICompatibleLLM(settings))
+        self._extractor = FactExtractor(
+            llm or OpenAICompatibleLLM(settings),
+            use_curated_aliases=use_curated_aliases,
+        )
 
     def ingest_path(self, path: Path) -> IngestReport:
         report = IngestReport()

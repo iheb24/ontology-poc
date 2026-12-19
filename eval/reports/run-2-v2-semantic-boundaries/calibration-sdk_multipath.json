@@ -1,0 +1,14 @@
+{
+  "arm": "sdk_multipath",
+  "gate_mode": "cross_encoder",
+  "graph_name": "sdk_local_openai_primary_ontology_v2_ontology_norm_raw_20261216t165320z-8a383b64",
+  "selection": {
+    "answerable_answered": 0,
+    "answerable_total": 0,
+    "out_of_scope_abstained": 0,
+    "out_of_scope_total": 0,
+    "threshold": 0.05,
+    "viable": true
+  },
+  "skipped": true
+}

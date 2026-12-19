@@ -1,0 +1,2608 @@
+{
+  "errors": [],
+  "finalize": {
+    "chunks_named": 218,
+    "dedup_collisions": [],
+    "dedup_merges_changed": 0,
+    "dedup_pending": 0,
+    "dedup_unresolved": [],
+    "description_summary_failures": [],
+    "descriptions_summarised": 22,
+    "entities_deduplicated": 34,
+    "entities_embedded": 245,
+    "entities_without_a_name": {},
+    "indexes": {
+      "fulltext_Chunk": true,
+      "fulltext_Entity": true,
+      "range_ids": true,
+      "vector_Chunk": true,
+      "vector_Entity": true,
+      "vector_RELATES": true
+    },
+    "judge_calls": 1,
+    "judge_stats": {
+      "agreed_pairs": 37,
+      "candidates": 960,
+      "entities": 279,
+      "judge_calls": 1,
+      "judge_failed": 0,
+      "llm_calls": 0,
+      "llm_failed": 0,
+      "merged": 34,
+      "neighbours": 0,
+      "sets": 537,
+      "unanswered_sets": 0
+    },
+    "mapping_changed": [],
+    "null_stubs_removed": 0,
+    "probable_duplicates": [],
+    "property_conflicts": [],
+    "proposed_mappings": [],
+    "relationships_embedded": 250,
+    "stale_signed_properties": [],
+    "unmerged_name_collisions": {
+      "Billing": [
+        "datastore",
+        "service"
+      ],
+      "Checkout": [
+        "component",
+        "service"
+      ],
+      "Event Warehouse Loader": [
+        "component",
+        "datastore",
+        "service"
+      ],
+      "On-call": [
+        "service",
+        "team"
+      ],
+      "Session Cache": [
+        "component",
+        "datastore"
+      ],
+      "Shipping Estimator": [
+        "component",
+        "service"
+      ],
+      "Support": [
+        "service",
+        "team"
+      ],
+      "Support tickets": [
+        "datastore",
+        "unknown"
+      ],
+      "Tax Calculator": [
+        "component",
+        "service"
+      ],
+      "The Pricing Engine": [
+        "component",
+        "service"
+      ],
+      "failover": [
+        "component",
+        "incident"
+      ],
+      "storefront": [
+        "datastore",
+        "service"
+      ]
+    },
+    "unresolved_references": {}
+  },
+  "results": [
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 1403,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-001-session-cache.md",
+        "uid": "corpus/adr-001-session-cache.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Component->Component": "load balancer -> Session Cache: Sticky sessions at the load balancer were considered but rejected as they still break on deploys.",
+              "Component->Datastore": "Session Cache -> Sessions Redis: If Sessions Redis is unavailable, the Session Cache cannot serve reads."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Platform team: The Platform team owns the architecture decision ADR-001."
+            },
+            "READS_FROM": {
+              "Service->Component": "Checkout -> Session Cache component: The Checkout service reads session state data from the Session Cache component."
+            },
+            "WRITES_TO": {
+              "Service->Component": "Checkout -> Session Cache component: The Checkout service writes session state data to the Session Cache component."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Component->Component": 1,
+              "Component->Datastore": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            },
+            "READS_FROM": {
+              "Service->Component": 1
+            },
+            "WRITES_TO": {
+              "Service->Component": 1
+            }
+          }
+        },
+        "raw_nodes": 7,
+        "raw_relationships": 6
+      },
+      "nodes_created": 7,
+      "relationships_created": 17
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 961,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-002-session-cache-fallback.md",
+        "uid": "corpus/adr-002-session-cache-fallback.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 14,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "CAUSED_BY": {
+              "Incident->Datastore": "INC-001 -> new backing store: The incident INC-001 was caused by the new backing store becoming a single point of failure."
+            }
+          },
+          "pattern_mismatches": {
+            "CAUSED_BY": {
+              "Incident->Datastore": 1
+            }
+          },
+          "relations": {
+            "MITIGATES": 1
+          }
+        },
+        "raw_nodes": 9,
+        "raw_relationships": 14
+      },
+      "nodes_created": 9,
+      "relationships_created": 28
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 1039,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-003-pricing-engine.md",
+        "uid": "corpus/adr-003-pricing-engine.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 13,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Incident->Team": "outages -> Payments team: The outages affect the Payments team, prompting them to page on both Checkout and Pricing Engine issues.",
+              "Team->Service": "Payments team -> Checkout: The Payments team wants pricing rules to evolve independently of changes to the checkout flow, which affects the Checkout service."
+            },
+            "CAUSED_BY": {
+              "Incident->Service": "outages -> Pricing Engine: The outages are caused by the Pricing Engine, which is the source of the incident."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Payments team: The Payments team owns the architecture decision ADR-001."
+            },
+            "READS_FROM": {
+              "Service->Service": "Checkout -> Pricing Engine: Checkout reads from the Pricing Engine, as it has a runtime dependency on it."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Incident->Team": 1,
+              "Team->Service": 1
+            },
+            "CAUSED_BY": {
+              "Incident->Service": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            },
+            "READS_FROM": {
+              "Service->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 7
+      },
+      "nodes_created": 8,
+      "relationships_created": 20
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 892,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-004-order-events-outbox.md",
+        "uid": "corpus/adr-004-order-events-outbox.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "DEPENDS_ON": {
+              "Component->Service": "Outbox Relay -> Producers: The Outbox Relay depends on Producers to provide events for relaying."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Platform team: The Platform team owns the architecture decision ADR-001."
+            },
+            "READS_FROM": {
+              "Component->Service": "Outbox Relay -> Producers: The Outbox Relay reads events from Producers to relay them."
+            },
+            "WRITES_TO": {
+              "Service->Component": "Producers -> Outbox Relay: Producers write events to the Outbox Relay for relaying."
+            }
+          },
+          "pattern_mismatches": {
+            "DEPENDS_ON": {
+              "Component->Service": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            },
+            "READS_FROM": {
+              "Component->Service": 1
+            },
+            "WRITES_TO": {
+              "Service->Component": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 7
+      },
+      "nodes_created": 8,
+      "relationships_created": 18
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 812,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-005-batch-search-reindex.md",
+        "uid": "corpus/adr-005-batch-search-reindex.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 9,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "merchandising updates -> search results: Merchandising updates affect search results due to a freshness lag of up to one hour."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Growth team: The Growth team owns the architecture decision ADR-001, as they are listed as the deciders for this decision."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 4
+      },
+      "nodes_created": 8,
+      "relationships_created": 13
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 969,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-006-inventory-reservation-split.md",
+        "uid": "corpus/adr-006-inventory-reservation-split.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 6,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Logistics team: The Logistics team owns the architecture decision ADR-001."
+            },
+            "READS_FROM": {
+              "Service->Service": "Inventory service -> Inventory service: The Inventory service reads availability data during flash sales."
+            },
+            "WRITES_TO": {
+              "Service->Service": "Inventory service -> Inventory service: The Inventory service writes reservation data during flash sales."
+            }
+          },
+          "pattern_mismatches": {
+            "OWNS": {
+              "Decision->Team": 1
+            },
+            "READS_FROM": {
+              "Service->Service": 1
+            },
+            "WRITES_TO": {
+              "Service->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 4
+      },
+      "nodes_created": 5,
+      "relationships_created": 10
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 950,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-007-notifications-queue.md",
+        "uid": "corpus/adr-007-notifications-queue.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 8,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "OWNS": {
+              "Team->Decision": "Growth team -> ADR-001: The Growth team owns the architecture decision ADR-001."
+            }
+          },
+          "pattern_mismatches": {
+            "OWNS": {
+              "Team->Decision": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 4
+      },
+      "nodes_created": 8,
+      "relationships_created": 12
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 896,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-008-streaming-search-reindex.md",
+        "uid": "corpus/adr-008-streaming-search-reindex.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 15,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "pricing campaign -> storefront: The pricing campaign service affects the storefront service by making pricing changes visible to customers."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1
+            }
+          },
+          "relations": {
+            "MITIGATES": 1
+          }
+        },
+        "raw_nodes": 10,
+        "raw_relationships": 11
+      },
+      "nodes_created": 10,
+      "relationships_created": 26
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 751,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-009-order-history-read-model.md",
+        "uid": "corpus/adr-009-order-history-read-model.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 9,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Datastore->Service": "Orders DB -> Order History page: The Orders DB was affected by the Order History page's expensive pagination queries.",
+              "Service->Datastore": "Order History page -> Orders DB: The Order History page's queries affected the Orders DB by causing expensive pagination queries."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Platform team: The Platform team owns the architecture decision ADR-001."
+            },
+            "READS_FROM": {
+              "Datastore->Datastore": "History -> History: The History datastore is read from by the system, as it is described as a read model."
+            },
+            "WRITES_TO": {
+              "Datastore->Datastore": "History -> History: The History datastore is written to by the system, as newly placed orders are eventually reflected in it."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Datastore->Service": 1,
+              "Service->Datastore": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            },
+            "READS_FROM": {
+              "Datastore->Datastore": 1
+            },
+            "WRITES_TO": {
+              "Datastore->Datastore": 1
+            }
+          }
+        },
+        "raw_nodes": 9,
+        "raw_relationships": 6
+      },
+      "nodes_created": 9,
+      "relationships_created": 15
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 767,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-010-versioned-discount-rules.md",
+        "uid": "corpus/adr-010-versioned-discount-rules.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "CAUSED_BY": {
+              "Incident->Datastore": "INC-002 -> cache: The incident INC-002 was caused by the cache's inability to distinguish between stale and current discount rules due to lack of versioning."
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": "ADR-001 -> INC-002: The architecture decision ADR-001 mitigates the incident INC-002."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Payments team: The Payments team owns the architecture decision ADR-001."
+            }
+          },
+          "pattern_mismatches": {
+            "CAUSED_BY": {
+              "Incident->Datastore": 1
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": 2
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            }
+          },
+          "relations": {
+            "ENFORCES": 1,
+            "USES": 1
+          }
+        },
+        "raw_nodes": 9,
+        "raw_relationships": 5
+      },
+      "nodes_created": 9,
+      "relationships_created": 16
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 911,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-011-tax-calculator-extraction.md",
+        "uid": "corpus/adr-011-tax-calculator-extraction.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Component->Service": "Tax Calculator -> Billing: Defects in the Tax Calculator directly affect the Billing service by influencing customer invoices."
+            },
+            "DEPENDS_ON": {
+              "Component->Service": "tax logic -> Billing: The tax logic component previously depended on the Billing datastore for tax rate data.",
+              "Team->Component": "Finance team -> tax logic: The Finance team depends on the tax logic component to manage tax calculations."
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Finance team: The Finance team is the decider for the architecture decision ADR-001.",
+              "Service->Component": "Billing -> tax logic: The Billing datastore previously contained the tax logic component before it was isolated."
+            },
+            "READS_FROM": {
+              "Component->Service": "tax logic -> Billing: The tax logic component previously read from the Billing datastore for tax rate data.",
+              "Service->Component": "Billing -> Tax Calculator: Billing reads from the Tax Calculator during invoice finalization."
+            },
+            "WRITES_TO": {
+              "Component->Service": "tax logic -> Billing: The tax logic component previously wrote to the Billing datastore during deployment of tax rate updates."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Component->Service": 1
+            },
+            "DEPENDS_ON": {
+              "Component->Service": 1,
+              "Team->Component": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1,
+              "Service->Component": 1
+            },
+            "READS_FROM": {
+              "Component->Service": 1,
+              "Service->Component": 1
+            },
+            "WRITES_TO": {
+              "Component->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 5
+      },
+      "nodes_created": 8,
+      "relationships_created": 16
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 882,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-012-sync-fraud-screening.md",
+        "uid": "corpus/adr-012-sync-fraud-screening.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Component->Service": "Fraud Scorer -> Checkout: Fraud Scorer affects Checkout by influencing the latency of checkout requests based on its availability.",
+              "Datastore->Service": "Risk Rules DB -> Checkout: Risk Rules DB affects Checkout by influencing the latency of checkout requests based on its availability.",
+              "Decision->Team": "ADR-001 -> Trust team: The architecture decision ADR-001 affects the Trust team.",
+              "Service->Service": "Checkout -> Chargebacks: Checkout indirectly affects Chargebacks by reducing the number of high-risk orders that result in chargebacks."
+            },
+            "OWNS": {
+              "Team->Decision": "Trust team -> ADR-001: The Trust team owns the architecture decision ADR-001."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Component->Service": 1,
+              "Datastore->Service": 1,
+              "Decision->Team": 1,
+              "Service->Service": 1
+            },
+            "OWNS": {
+              "Team->Decision": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 6
+      },
+      "nodes_created": 8,
+      "relationships_created": 18
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 847,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-013-async-fraud-fallback.md",
+        "uid": "corpus/adr-013-async-fraud-fallback.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 14,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Datastore->Service": "Risk Rules DB -> Checkout: Degradation of Risk Rules DB affects Checkout's ability to process orders normally.",
+              "Service->Team": "Checkout -> Trust team: Checkout's operation during Risk Rules DB degradation affects the Trust team's monitoring of the asynchronous post-capture review queue.",
+              "Team->Service": "Trust team -> Checkout: The Trust team's monitoring of the asynchronous post-capture review queue is affected by Checkout's operation during Risk Rules DB degr\u2026"
+            },
+            "CAUSED_BY": {
+              "Incident->Datastore": "INC-007 -> Risk Rules DB: Incident INC-007 was caused by synchronous slowdowns in the Risk Rules DB."
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": "ADR-012 -> INC-007: INC-007 is mitigated by ADR-012."
+            },
+            "SUPERSEDES": {
+              "Decision->Team": "ADR-012 -> Trust team: ADR-012 is superseded by a decision made by the Trust team.",
+              "Team->Decision": "Trust team -> ADR-012: The Trust team's decision supersedes ADR-012."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Datastore->Service": 1,
+              "Service->Team": 1,
+              "Team->Service": 1
+            },
+            "CAUSED_BY": {
+              "Incident->Datastore": 1
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": 1
+            },
+            "SUPERSEDES": {
+              "Decision->Team": 1,
+              "Team->Decision": 1
+            }
+          },
+          "relations": {
+            "MITIGATES": 1
+          }
+        },
+        "raw_nodes": 7,
+        "raw_relationships": 10
+      },
+      "nodes_created": 7,
+      "relationships_created": 24
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 978,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-014-carrier-rate-caching.md",
+        "uid": "corpus/adr-014-carrier-rate-caching.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "MITIGATED_BY": {
+              "Team->Incident": "The Logistics team -> rate-limit errors: The Logistics team mitigated rate-limit errors by choosing to store pre-fetched rate matrices locally in a dedicated d\u2026"
+            },
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Logistics team: The Logistics team owns the architecture decision ADR-001."
+            },
+            "READS_FROM": {
+              "Datastore->Service": "dedicated datastore -> Calling external parcel carriers: The service 'Calling external parcel carriers' reads from the dedicated datastore to store pre-fetched\u2026"
+            },
+            "WRITES_TO": {
+              "Datastore->Service": "dedicated datastore -> Calling external parcel carriers: The service 'Calling external parcel carriers' writes to the dedicated datastore to store pre-fetched \u2026"
+            }
+          },
+          "pattern_mismatches": {
+            "MITIGATED_BY": {
+              "Team->Incident": 1
+            },
+            "OWNS": {
+              "Decision->Team": 1
+            },
+            "READS_FROM": {
+              "Datastore->Service": 1
+            },
+            "WRITES_TO": {
+              "Datastore->Service": 1
+            }
+          },
+          "relations": {
+            "CAUSES": 1,
+            "OWNS_BY": 1
+          }
+        },
+        "raw_nodes": 10,
+        "raw_relationships": 11
+      },
+      "nodes_created": 10,
+      "relationships_created": 23
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 1036,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-015-warehouse-cdc-ingestion.md",
+        "uid": "corpus/adr-015-warehouse-cdc-ingestion.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 14,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Decision->Team": "ADR-001 -> Growth team: The architecture decision ADR-001 affects the Growth team.",
+              "Service->Datastore": "Analytics dashboards -> production databases: Nightly SQL dumps from production databases affected the Analytics dashboards, causing delays.",
+              "Team->Datastore": "The Growth team -> production databases: The Growth team's decision to move reporting ingestion affected the production databases.",
+              "Team->Service": "The Growth team -> Analytics dashboards: The Growth team's decision to move reporting ingestion affected the Analytics dashboards."
+            },
+            "DEPENDS_ON": {
+              "Team->Datastore": "The Growth team -> production databases: The Growth team depends on production databases for data.",
+              "Team->Service": "The Growth team -> Analytics dashboards: The Growth team depends on Analytics dashboards for reporting."
+            },
+            "OWNS": {
+              "Team->Decision": "Growth team -> ADR-001: The Growth team owns the architecture decision ADR-001."
+            },
+            "WRITES_TO": {
+              "Datastore->Service": "production databases -> Analytics dashboards: Production databases write data to Analytics dashboards, but the nightly SQL dumps caused delays."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Decision->Team": 1,
+              "Service->Datastore": 1,
+              "Team->Datastore": 1,
+              "Team->Service": 1
+            },
+            "DEPENDS_ON": {
+              "Team->Datastore": 1,
+              "Team->Service": 1
+            },
+            "OWNS": {
+              "Team->Decision": 1
+            },
+            "WRITES_TO": {
+              "Datastore->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 13,
+        "raw_relationships": 13
+      },
+      "nodes_created": 13,
+      "relationships_created": 27
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 853,
+          "suffix": ".md"
+        },
+        "path": "corpus/adr-016-ledger-immutability.md",
+        "uid": "corpus/adr-016-ledger-immutability.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 9,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "OWNS": {
+              "Decision->Team": "ADR-001 -> Finance team: The Finance team is the decider for the architecture decision ADR-001."
+            }
+          },
+          "pattern_mismatches": {
+            "OWNS": {
+              "Decision->Team": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 5
+      },
+      "nodes_created": 8,
+      "relationships_created": 14
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 938,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-001-checkout-latency.md",
+        "uid": "corpus/incident-inc-001-checkout-latency.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 13,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Team->Component": "Platform team -> failover: The Platform team affected the failover mechanism by shortening its detection window."
+            },
+            "CAUSED_BY": {
+              "Incident->Datastore": "INC-001 -> primary: The incident INC-001 was caused by the failure of the primary component of the session store."
+            },
+            "DEPENDS_ON": {
+              "Datastore->Datastore": "primary -> session store: The primary component depends on the session store."
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": "ADR-002 -> INC-001: ADR-002 mitigated INC-001 by introducing a fallback mechanism to prevent timeouts."
+            },
+            "OWNS": {
+              "Datastore->Datastore": "primary -> session store: The primary component is part of the session store."
+            },
+            "READS_FROM": {
+              "Datastore->Datastore": "primary -> session store: The primary component reads from the session store."
+            },
+            "WRITES_TO": {
+              "Datastore->Datastore": "primary -> session store: The primary component writes to the session store."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Team->Component": 1
+            },
+            "CAUSED_BY": {
+              "Incident->Datastore": 1
+            },
+            "DEPENDS_ON": {
+              "Datastore->Datastore": 2
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": 1
+            },
+            "OWNS": {
+              "Datastore->Datastore": 2
+            },
+            "READS_FROM": {
+              "Datastore->Datastore": 1
+            },
+            "WRITES_TO": {
+              "Datastore->Datastore": 1
+            }
+          },
+          "unknown": 2,
+          "unknown_endpoints": {
+            "AFFECTS": 2
+          }
+        },
+        "raw_nodes": 10,
+        "raw_relationships": 9
+      },
+      "nodes_created": 10,
+      "relationships_created": 22
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 950,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-002-pricing-errors.md",
+        "uid": "corpus/incident-inc-002-pricing-errors.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 16,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "Pricing Engine -> Cart: The Pricing Engine rollout caused incorrect pricing in the Cart service due to a retired discount rule.",
+              "Team->Service": "Support -> Pricing Engine: The Pricing Engine rollout caused customer complaints about pricing discrepancies, which were flagged by the Support team."
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": "ADR-003 -> INC-002: The incident INC-002 was mitigated by the architecture decision ADR-003."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 2,
+              "Team->Service": 3
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": 1
+            }
+          }
+        },
+        "raw_nodes": 13,
+        "raw_relationships": 19
+      },
+      "nodes_created": 13,
+      "relationships_created": 35
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 827,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-003-stale-search.md",
+        "uid": "corpus/incident-inc-003-stale-search.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 10,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "Pricing Campaign -> Storefront Search: The pricing campaign caused storefront search results to display old prices for almost an hour.",
+              "Team->Service": "Merchandising -> Storefront Search: Merchandising noticed that storefront search results were displaying old prices before any alarm was triggered."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 2,
+              "Team->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 4
+      },
+      "nodes_created": 8,
+      "relationships_created": 14
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 738,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-004-notification-storm.md",
+        "uid": "corpus/incident-inc-004-notification-storm.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 10,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Incident->Incident": "An SMTP provider outage -> recovery: The SMTP provider outage was followed by a recovery phase, which together caused some customers to receive their order-con\u2026"
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Incident->Incident": 1
+            }
+          },
+          "relations": {
+            "CAUSES": 1
+          }
+        },
+        "raw_nodes": 9,
+        "raw_relationships": 4
+      },
+      "nodes_created": 9,
+      "relationships_created": 14
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 873,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-005-inventory-oversell.md",
+        "uid": "corpus/incident-inc-005-inventory-oversell.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "Fulfillment -> Fulfillment: Fulfillment was affected by the need to cancel and refund 312 orders during a flash sale."
+            },
+            "DEPENDS_ON": {
+              "Component->Service": "worker -> reservation writes: Worker component depends on reservation writes service."
+            },
+            "MITIGATED_BY": {
+              "Decision->Service": "ADR-006 -> Availability reads: Architecture decision ADR-006 mitigated the Availability reads service."
+            },
+            "READS_FROM": {
+              "Datastore->Service": "stock -> Availability reads: Stock datastore is read from by Availability reads service."
+            },
+            "WRITES_TO": {
+              "Datastore->Component": "stock -> worker: Stock datastore is written to by worker component.",
+              "Datastore->Service": "stock -> reservation writes: Stock datastore is written to by reservation writes service."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1
+            },
+            "DEPENDS_ON": {
+              "Component->Service": 1
+            },
+            "MITIGATED_BY": {
+              "Decision->Service": 2
+            },
+            "READS_FROM": {
+              "Datastore->Service": 1
+            },
+            "WRITES_TO": {
+              "Datastore->Component": 1,
+              "Datastore->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 11,
+        "raw_relationships": 15
+      },
+      "nodes_created": 11,
+      "relationships_created": 27
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 829,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-006-order-history-gap.md",
+        "uid": "corpus/incident-inc-006-order-history-gap.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Datastore->Incident": "database -> INC-006: The database failover caused incident INC-006, which stopped event publication for 40 minutes.",
+              "Service->Service": "Support -> past-orders page: The past-orders page was affected by the issue where newly placed orders did not appear."
+            },
+            "OWNS": {
+              "Service->Service": "Support -> Support: The Support service is owned by an engineering team (not explicitly named in the text)."
+            },
+            "READS_FROM": {
+              "Component->Incident": "lag alarm -> unpublished events: The lag alarm monitors unpublished events to detect gaps.",
+              "Service->Service": "past-orders page -> Support: The past-orders page reads from a system or database that Support is responsible for."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Datastore->Incident": 1,
+              "Service->Service": 1
+            },
+            "OWNS": {
+              "Service->Service": 1
+            },
+            "READS_FROM": {
+              "Component->Incident": 1,
+              "Service->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 10,
+        "raw_relationships": 5
+      },
+      "nodes_created": 10,
+      "relationships_created": 16
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 877,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-007-fraud-timeout-cascade.md",
+        "uid": "corpus/incident-inc-007-fraud-timeout-cascade.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 16,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Datastore->Component": "database connections -> Fraud rule lookups: Database connections were affected by Fraud rule lookups during an evening promotion."
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": "ADR-012 -> INC-007: The incident INC-007 was mitigated by the architecture decision ADR-012."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Datastore->Component": 1
+            },
+            "MITIGATED_BY": {
+              "Decision->Incident": 1
+            }
+          },
+          "relations": {
+            "CAUSES": 1
+          }
+        },
+        "raw_nodes": 12,
+        "raw_relationships": 17
+      },
+      "nodes_created": 12,
+      "relationships_created": 33
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 830,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-008-stale-shipping-quotes.md",
+        "uid": "corpus/incident-inc-008-stale-shipping-quotes.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 16,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Datastore->Service": "Carrier Rates DB -> Shipping Estimator: The Carrier Rates DB failure caused the Shipping Estimator to serve cached rates from the prior week.",
+              "Team->Datastore": "The Logistics team -> Carrier Rates DB: The Logistics team added a staleness alert on the Carrier Rates DB refresh timestamp.",
+              "Team->Incident": "The Logistics team -> tariff import job: The Logistics team re-ran the tariff import job after adding a staleness alert on the Carrier Rates DB refresh timesta\u2026"
+            },
+            "OWNS": {
+              "Team->Incident": "The Logistics team -> tariff import job: The Logistics team is responsible for the tariff import job based on their actions in the text."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Datastore->Service": 2,
+              "Team->Datastore": 1,
+              "Team->Incident": 1
+            },
+            "OWNS": {
+              "Team->Incident": 1
+            }
+          },
+          "relations": {
+            "AFFECTED_BY": 3,
+            "CAUSES": 1,
+            "INDIRECTLY_AFFECTED_BY": 3,
+            "INDIRECTLY_AFFECTS": 4,
+            "RESULT_OF": 1
+          },
+          "unknown": 6,
+          "unknown_endpoints": {
+            "AFFECTS": 6,
+            "CAUSED_BY": 1
+          }
+        },
+        "raw_nodes": 14,
+        "raw_relationships": 6
+      },
+      "nodes_created": 14,
+      "relationships_created": 22
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 838,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-009-duplicate-invoice-charges.md",
+        "uid": "corpus/incident-inc-009-duplicate-invoice-charges.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 13,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Component->Service": "reconciliation alerts -> month-end accounting: Reconciliation alerts affected the month-end accounting service due to duplicate tax entries.",
+              "Datastore->Component": "customer invoices -> reconciliation alerts: Duplicate regional tax entries in customer invoices affected the reconciliation alerts component.",
+              "Service->Team": "Billing service -> Finance team: The Billing service required manual credit-note adjustments by the Finance team."
+            },
+            "CAUSED_BY": {
+              "Incident->Service": "INC-009 -> Tax Calculator: The incident INC-009 was caused by the Tax Calculator component due to a non-idempotent retry during rate-table reloads."
+            },
+            "READS_FROM": {
+              "Team->Service": "The Finance team -> Tax Calculator: The Finance team reads from the Tax Calculator service."
+            },
+            "WRITES_TO": {
+              "Team->Datastore": "The Finance team -> Ledger DB: The Finance team writes to the Ledger DB datastore."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Component->Service": 1,
+              "Datastore->Component": 1,
+              "Service->Team": 1
+            },
+            "CAUSED_BY": {
+              "Incident->Service": 1
+            },
+            "READS_FROM": {
+              "Team->Service": 1
+            },
+            "WRITES_TO": {
+              "Team->Datastore": 1
+            }
+          }
+        },
+        "raw_nodes": 12,
+        "raw_relationships": 5
+      },
+      "nodes_created": 12,
+      "relationships_created": 18
+    },
+    {
+      "chunks_indexed": 5,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 767,
+          "suffix": ".md"
+        },
+        "path": "corpus/incident-inc-010-warehouse-lag-outage.md",
+        "uid": "corpus/incident-inc-010-warehouse-lag-outage.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 5,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Incident->Decision": "INC-010 -> morning executive review: The incident INC-010 indirectly affects the morning executive review by causing internal reporting dashboards to become st\u2026"
+            },
+            "READS_FROM": {
+              "Datastore->Datastore": "Event Warehouse Loader -> Events Stream: The Event Warehouse Loader consumer reads from the Events Stream.",
+              "Team->Datastore": "The Growth team -> Events Stream: The Growth team read from the Events Stream to replay a four-hour offset window."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Incident->Decision": 1
+            },
+            "READS_FROM": {
+              "Datastore->Datastore": 1,
+              "Team->Datastore": 1
+            }
+          },
+          "relations": {
+            "AFFECTED_BY": 1,
+            "MODIFIES": 1
+          }
+        },
+        "raw_nodes": 9,
+        "raw_relationships": 3
+      },
+      "nodes_created": 9,
+      "relationships_created": 14
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 759,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-api-versioning.md",
+        "uid": "corpus/ops-api-versioning.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 2,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "Internal APIs -> internal producer: The deprecation rules for Internal APIs affect internal producers."
+            },
+            "READS_FROM": {
+              "Service->Service": "internal producer -> Internal APIs: Internal producers read from Internal APIs for their contract tests."
+            },
+            "WRITES_TO": {
+              "Service->Service": "internal producer -> Internal APIs: Internal producers write to Internal APIs as part of their contract tests."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1
+            },
+            "READS_FROM": {
+              "Service->Service": 1
+            },
+            "WRITES_TO": {
+              "Service->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 2,
+        "raw_relationships": 1
+      },
+      "nodes_created": 2,
+      "relationships_created": 3
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 684,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-backup-dr.md",
+        "uid": "corpus/ops-backup-dr.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 7,
+        "merged_entities": 0,
+        "pruned": {},
+        "raw_nodes": 7,
+        "raw_relationships": 1
+      },
+      "nodes_created": 7,
+      "relationships_created": 8
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 624,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-capacity-planning.md",
+        "uid": "corpus/ops-capacity-planning.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 5,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Incident": "Stateless services -> single-zone failures: Stateless services are designed to prevent cascading autoscaling delays caused by single-zone failures."
+            },
+            "DEPENDS_ON": {
+              "Datastore->Datastore": "Stateful databases -> Stateful databases: Stateful databases depend on targeting under 60% sustained IOPS utilization to ensure performance and reliability."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Incident": 1
+            },
+            "DEPENDS_ON": {
+              "Datastore->Datastore": 1
+            }
+          },
+          "unknown": 1,
+          "unknown_endpoints": {
+            "AFFECTS": 1
+          }
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 1
+      },
+      "nodes_created": 5,
+      "relationships_created": 6
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 700,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-change-management.md",
+        "uid": "corpus/ops-change-management.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 6,
+        "merged_entities": 0,
+        "pruned": {
+          "unknown": 1,
+          "unknown_endpoints": {
+            "AFFECTS": 1
+          }
+        },
+        "raw_nodes": 6,
+        "raw_relationships": 0
+      },
+      "nodes_created": 6,
+      "relationships_created": 6
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 731,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-data-retention.md",
+        "uid": "corpus/ops-data-retention.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 8,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Datastore": "delete within thirty days -> irreversibly anonymized reports: The 'delete within thirty days' service affects the 'irreversibly anonymized reports' datastore, \u2026"
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Datastore": 2
+            }
+          },
+          "unknown": 1,
+          "unknown_endpoints": {
+            "AFFECTS": 1
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 1
+      },
+      "nodes_created": 8,
+      "relationships_created": 9
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 675,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-db-migration-policy.md",
+        "uid": "corpus/ops-db-migration-policy.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 4,
+        "merged_entities": 0,
+        "pruned": {
+          "unknown": 1
+        },
+        "raw_nodes": 4,
+        "raw_relationships": 1
+      },
+      "nodes_created": 4,
+      "relationships_created": 5
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 667,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-deploy-freeze.md",
+        "uid": "corpus/ops-deploy-freeze.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 5,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "freeze -> approval: The freeze affects the approval process for deploying security fixes and incident hotfixes.",
+              "Team->Datastore": "Teams -> internal-only environments: Teams' deployment processes affect internal-only environments, which are explicitly out of freeze scope."
+            },
+            "DEPENDS_ON": {
+              "Team->Datastore": "Teams -> internal-only environments: Teams depend on internal-only environments for canary deploys that are explicitly out of freeze scope."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1,
+              "Team->Datastore": 1
+            },
+            "DEPENDS_ON": {
+              "Team->Datastore": 1
+            }
+          },
+          "unknown": 1
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 1
+      },
+      "nodes_created": 5,
+      "relationships_created": 6
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 722,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-incident-severity.md",
+        "uid": "corpus/ops-incident-severity.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 8,
+        "merged_entities": 0,
+        "pruned": {
+          "unknown": 1
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 5
+      },
+      "nodes_created": 8,
+      "relationships_created": 13
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 722,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-observability-standards.md",
+        "uid": "corpus/ops-observability-standards.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 5,
+        "merged_entities": 0,
+        "pruned": {
+          "relations": {
+            "EXPOSES": 2
+          }
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 3
+      },
+      "nodes_created": 5,
+      "relationships_created": 8
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 789,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-oncall-policy.md",
+        "uid": "corpus/ops-oncall-policy.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 3,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Incident->Team": "Escalation -> team lead: Escalation affects the team lead as they are contacted in the escalation process."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Incident->Team": 1
+            }
+          },
+          "unknown": 1
+        },
+        "raw_nodes": 3,
+        "raw_relationships": 0
+      },
+      "nodes_created": 3,
+      "relationships_created": 3
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 709,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-postmortem-template.md",
+        "uid": "corpus/ops-postmortem-template.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 5,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Datastore": "weekly engineering reliability sync -> numbered incident records: The weekly engineering reliability sync affects the numbered incident records by archiving dr\u2026"
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Datastore": 1
+            }
+          }
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 1
+      },
+      "nodes_created": 5,
+      "relationships_created": 6
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 747,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-rate-limiting-guidelines.md",
+        "uid": "corpus/ops-rate-limiting-guidelines.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 5,
+        "merged_entities": 0,
+        "pruned": {
+          "unknown": 2
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 2
+      },
+      "nodes_created": 5,
+      "relationships_created": 7
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 640,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-secrets-rotation.md",
+        "uid": "corpus/ops-secrets-rotation.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 8,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "Secret Managers -> Running Services: Secret managers affect running services by ensuring zero downtime during credential rotations."
+            },
+            "READS_FROM": {
+              "Datastore->Service": "Database Credentials -> Secret Managers: Database credentials read from secret managers for credential rotation."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1
+            },
+            "READS_FROM": {
+              "Datastore->Service": 2
+            }
+          },
+          "relations": {
+            "USES": 1
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 3
+      },
+      "nodes_created": 8,
+      "relationships_created": 11
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 728,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-slo-definitions.md",
+        "uid": "corpus/ops-slo-definitions.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 3,
+        "merged_entities": 0,
+        "pruned": {},
+        "raw_nodes": 3,
+        "raw_relationships": 0
+      },
+      "nodes_created": 3,
+      "relationships_created": 3
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 661,
+          "suffix": ".md"
+        },
+        "path": "corpus/ops-vendor-sla-policy.md",
+        "uid": "corpus/ops-vendor-sla-policy.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Incident": "core checkout -> vendor stalls: Vendor stalls could affect core checkout operations if isolation mechanisms fail.",
+              "Service->Service": "Third-party HTTP integrations -> core checkout: Third-party HTTP integrations could affect core checkout operations if vendor stalls occur."
+            },
+            "MITIGATED_BY": {
+              "Incident->Component": "vendor stalls -> bulkhead worker pools: Vendor stalls are mitigated by the use of bulkhead worker pools with strict timeouts."
+            },
+            "OWNS": {
+              "Component->Service": "bulkhead worker pools -> Third-party HTTP integrations: Bulkhead worker pools are a technical component that isolates third-party HTTP integrations."
+            },
+            "READS_FROM": {
+              "Component->Service": "bulkhead worker pools -> Third-party HTTP integrations: Bulkhead worker pools are used to manage and isolate third-party HTTP integrations.",
+              "Service->Component": "core checkout -> bulkhead worker pools: Core checkout operations rely on bulkhead worker pools for isolation and timeout enforcement."
+            },
+            "WRITES_TO": {
+              "Component->Service": "bulkhead worker pools -> Third-party HTTP integrations: Bulkhead worker pools are configured to manage third-party HTTP integrations with strict timeouts."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Incident": 3,
+              "Service->Service": 2
+            },
+            "MITIGATED_BY": {
+              "Incident->Component": 1
+            },
+            "OWNS": {
+              "Component->Service": 1
+            },
+            "READS_FROM": {
+              "Component->Service": 1,
+              "Service->Component": 2
+            },
+            "WRITES_TO": {
+              "Component->Service": 1
+            }
+          },
+          "relations": {
+            "CAUSES": 1,
+            "PROTECTS": 2
+          },
+          "unknown": 1
+        },
+        "raw_nodes": 12,
+        "raw_relationships": 8
+      },
+      "nodes_created": 12,
+      "relationships_created": 20
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 759,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-analytics.md",
+        "uid": "corpus/service-analytics.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 9,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Team->Component": "Growth team -> Event Warehouse Loader: The Growth team is affected by the Event Warehouse Loader's performance, as it is the first point of inspection when das\u2026"
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Team->Component": 1
+            }
+          }
+        },
+        "raw_nodes": 4,
+        "raw_relationships": 3
+      },
+      "nodes_created": 4,
+      "relationships_created": 12
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 614,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-api-gateway.md",
+        "uid": "corpus/service-api-gateway.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 10,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "API Gateway -> internal services: The API Gateway affects internal services by routing traffic to them.",
+              "Team->Incident": "Platform team -> Checkout degradation: The Platform team is on-call for incidents like Checkout degradation."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 1,
+              "Team->Incident": 1
+            }
+          },
+          "relations": {
+            "ROUTED_TO": 1
+          }
+        },
+        "raw_nodes": 7,
+        "raw_relationships": 4
+      },
+      "nodes_created": 7,
+      "relationships_created": 14
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 782,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-billing.md",
+        "uid": "corpus/service-billing.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 10,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "READS_FROM": {
+              "Service->Component": "Billing -> Tax Calculator: The Billing service reads from the Tax Calculator component during tax line validation."
+            }
+          },
+          "pattern_mismatches": {
+            "READS_FROM": {
+              "Service->Component": 1
+            }
+          }
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 5
+      },
+      "nodes_created": 5,
+      "relationships_created": 15
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 842,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-checkout.md",
+        "uid": "corpus/service-checkout.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 11,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Datastore->Team": "Session Cache -> Payments team: The Session Cache affects the Payments team when session reads fail.",
+              "Service->Team": "Pricing Engine -> Payments team: The Pricing Engine affects the Payments team when prices look wrong.",
+              "Team->Datastore": "Payments team -> Session Cache: The Payments team is affected by issues with the Session Cache.",
+              "Team->Service": "Payments team -> Pricing Engine: The Payments team is affected by issues with the Pricing Engine."
+            },
+            "DEPENDS_ON": {
+              "Component->Service": "Checkout -> Pricing Engine: Checkout depends on the Pricing Engine component for price calculation."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Datastore->Team": 1,
+              "Service->Team": 1,
+              "Team->Datastore": 1,
+              "Team->Service": 1
+            },
+            "DEPENDS_ON": {
+              "Component->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 4
+      },
+      "nodes_created": 8,
+      "relationships_created": 15
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 718,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-fraud.md",
+        "uid": "corpus/service-fraud.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Component->Datastore": "Fraud Scorer -> Runbook: The Fraud Scorer affects the Runbook when evaluation latency spikes.",
+              "Datastore->Component": "Runbook -> Fraud Scorer: The Runbook affects the Fraud Scorer when evaluation latency spikes.",
+              "Datastore->Datastore": "Runbook -> Runbook: The Runbook affects itself when evaluation latency spikes."
+            },
+            "DEPENDS_ON": {
+              "Datastore->Datastore": "Runbook -> Runbook: The Runbook depends on itself for risk evaluation and availability metrics."
+            },
+            "READS_FROM": {
+              "Datastore->Component": "Runbook -> Fraud Scorer: The Runbook reads from the Fraud Scorer component for risk evaluation."
+            },
+            "WRITES_TO": {
+              "Datastore->Component": "Runbook -> Fraud Scorer: The Runbook writes to the Fraud Scorer component for risk evaluation."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Component->Datastore": 1,
+              "Datastore->Component": 1,
+              "Datastore->Datastore": 1
+            },
+            "DEPENDS_ON": {
+              "Datastore->Datastore": 1
+            },
+            "READS_FROM": {
+              "Datastore->Component": 1
+            },
+            "WRITES_TO": {
+              "Datastore->Component": 1
+            }
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 9
+      },
+      "nodes_created": 8,
+      "relationships_created": 21
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 861,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-fulfillment.md",
+        "uid": "corpus/service-fulfillment.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 14,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Component->Team": "Shipping Estimator -> Logistics team: The Shipping Estimator component's performance may affect the Logistics team's operations.",
+              "Team->Component": "On-call -> Shipping Estimator: The On-call team's operations may affect the Shipping Estimator component during troubleshooting.",
+              "Team->Team": "On-call -> Logistics team: The On-call team's responsibilities during peak retail promotions affect the Logistics team's operations."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Component->Team": 1,
+              "Team->Component": 2,
+              "Team->Team": 1
+            }
+          },
+          "relations": {
+            "COORDINATES": 3
+          }
+        },
+        "raw_nodes": 10,
+        "raw_relationships": 4
+      },
+      "nodes_created": 10,
+      "relationships_created": 18
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 657,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-inventory.md",
+        "uid": "corpus/service-inventory.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 10,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Team->Incident": "Logistics team -> sale events: The Logistics team is on-call 24/7 during sale events."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Team->Incident": 1
+            }
+          }
+        },
+        "raw_nodes": 6,
+        "raw_relationships": 5
+      },
+      "nodes_created": 6,
+      "relationships_created": 15
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 656,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-notifications.md",
+        "uid": "corpus/service-notifications.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 10,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Team->Incident": "Growth team -> Delivery problems: The Growth team is on-call for the Delivery problems incident during business hours."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Team->Incident": 1
+            }
+          }
+        },
+        "raw_nodes": 7,
+        "raw_relationships": 5
+      },
+      "nodes_created": 7,
+      "relationships_created": 15
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 568,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-order-history.md",
+        "uid": "corpus/service-order-history.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "checkout -> history page: The checkout service affects the history page due to eventual consistency."
+            },
+            "OWNS": {
+              "Service->Team": "Order History service -> Platform team: The Platform team owns the Order History service."
+            },
+            "READS_FROM": {
+              "Service->Service": "support -> history page: The support service reads from the history page for documentation purposes."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 2
+            },
+            "OWNS": {
+              "Service->Team": 2
+            },
+            "READS_FROM": {
+              "Service->Service": 2
+            }
+          },
+          "relations": {
+            "SAME_AS": 1
+          }
+        },
+        "raw_nodes": 8,
+        "raw_relationships": 2
+      },
+      "nodes_created": 8,
+      "relationships_created": 14
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 544,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-recommendations.md",
+        "uid": "corpus/service-recommendations.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 8,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Team": "Recommendations -> Platform team: The Recommendations service affects the Platform team due to its on-call responsibilities.",
+              "Team->Service": "Platform team -> Recommendations: The Platform team is affected by the status of the Recommendations service."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Team": 1,
+              "Team->Service": 1
+            }
+          }
+        },
+        "raw_nodes": 5,
+        "raw_relationships": 3
+      },
+      "nodes_created": 5,
+      "relationships_created": 11
+    },
+    {
+      "chunks_indexed": 4,
+      "document_info": {
+        "metadata": {
+          "loader": "text",
+          "size_bytes": 479,
+          "suffix": ".md"
+        },
+        "path": "corpus/service-search.md",
+        "uid": "corpus/service-search.md"
+      },
+      "metadata": {
+        "extraction": {
+          "chunks_attempted": 4,
+          "chunks_skipped": 0,
+          "extraction_failed": false,
+          "failed_chunks": [],
+          "relation_failed_chunks": []
+        },
+        "mention_edges_created": 12,
+        "merged_entities": 0,
+        "pruned": {
+          "pattern_examples": {
+            "AFFECTS": {
+              "Service->Service": "Search -> category browsing: The Search service affects the category browsing service by degrading gracefully when results are stale or incomplete.",
+              "Service->Team": "Search service -> The Growth team: The Search service is affected by the The Growth team.",
+              "Team->Service": "The Growth team -> Search service: The The Growth team affects the Search service."
+            }
+          },
+          "pattern_mismatches": {
+            "AFFECTS": {
+              "Service->Service": 2,
+              "Service->Team": 2,
+              "Team->Service": 2
+            }
+          },
+          "unknown": 1,
+          "unknown_endpoints": {
+            "DEPENDS_ON": 2
+          }
+        },
+        "raw_nodes": 9,
+        "raw_relationships": 12
+      },
+      "nodes_created": 9,
+      "relationships_created": 24
+    }
+  ]
+}

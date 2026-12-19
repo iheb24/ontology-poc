@@ -4,6 +4,7 @@ environment. Variable names match the .env example files exactly."""
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +21,10 @@ class Settings(BaseSettings):
     openai_base_url: str = "http://localhost:8000/v1"
     openai_api_key: str = "not-needed-local"
     llm_model: str = "mlx-community/Qwen3-14B-4bit"
+    gemini_api_key: SecretStr | None = None
+    sdk_gemini_model: str = "gemini-3.6-flash"
+    sdk_max_concurrency: int | None = None
+    sdk_disable_qwen_thinking: bool = True
 
     # FalkorDB (graph store)
     falkordb_host: str = "localhost"

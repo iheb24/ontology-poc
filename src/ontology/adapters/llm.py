@@ -42,8 +42,19 @@ class LLMStats(BaseModel):
 class OpenAICompatibleLLM:
     """Thin wrapper around an OpenAI-compatible chat endpoint."""
 
-    def __init__(self, settings: Settings, client: openai.OpenAI | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        client: openai.OpenAI | None = None,
+        *,
+        answer_temperature: float | None = None,
+        answer_max_tokens: int | None = None,
+        extra_body: dict | None = None,
+    ) -> None:
         self._model = settings.llm_model
+        self._answer_temperature = answer_temperature
+        self._answer_max_tokens = answer_max_tokens
+        self._extra_body = extra_body
         self._client = client or openai.OpenAI(
             base_url=settings.openai_base_url,
             api_key=settings.openai_api_key,
@@ -80,12 +91,14 @@ class OpenAICompatibleLLM:
         for _ in range(attempts):
             self.stats.extraction_attempts += 1
             try:
+                optional = {"extra_body": self._extra_body} if self._extra_body else {}
                 response = self._client.beta.chat.completions.parse(
                     model=self._model,
                     messages=messages,
                     response_format=response_model,
                     temperature=0.0,  # extraction should be deterministic
                     max_tokens=4096,  # runaway generations fail; dense chunks still fit
+                    **optional,
                 )
                 self._track_usage(response)
                 parsed = response.choices[0].message.parsed
@@ -112,12 +125,20 @@ class OpenAICompatibleLLM:
 
     def chat(self, *, system: str, message: str) -> str:
         """Plain free-text completion, used for the final cited answer."""
+        optional = {}
+        if self._answer_temperature is not None:
+            optional["temperature"] = self._answer_temperature
+        if self._answer_max_tokens is not None:
+            optional["max_tokens"] = self._answer_max_tokens
+        if self._extra_body:
+            optional["extra_body"] = self._extra_body
         response = self._client.chat.completions.create(
             model=self._model,
             messages=[
                 {"role": "system", "content": system},
                 {"role": "user", "content": message},
             ],
+            **optional,
         )
         self._track_usage(response)
         content = response.choices[0].message.content or ""

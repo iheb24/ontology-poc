@@ -62,33 +62,49 @@ class ExtractionOutcome(BaseModel):
     rejected: int
 
 
-def _canonicalize_entity(extracted: ExtractedEntity) -> Entity:
+def _canonicalize_entity(
+    extracted: ExtractedEntity,
+    *,
+    use_curated_aliases: bool = True,
+) -> Entity:
     """Resolve surface variants (e.g. "Checkout service", mis-typed "Pricing Engine")
     to canonical (type, slug) from ALIASES, preventing split graph nodes."""
-    resolved = resolve(extracted.name)
-    if resolved:
-        resolved_type, resolved_slug = resolved[0].split(":", 1)
-        return Entity(type=EntityType(resolved_type), name=extracted.name, slug=resolved_slug)
+    if use_curated_aliases:
+        resolved = resolve(extracted.name)
+        if resolved:
+            resolved_type, resolved_slug = resolved[0].split(":", 1)
+            return Entity(type=EntityType(resolved_type), name=extracted.name, slug=resolved_slug)
     return Entity(type=extracted.type, name=extracted.name)
 
 
-def _lookup_entity(ref: str, entities: dict[str, Entity]) -> Entity | None:
+def _lookup_entity(
+    ref: str,
+    entities: dict[str, Entity],
+    *,
+    use_curated_aliases: bool = True,
+) -> Entity | None:
     """Match a triple endpoint against extracted chunk entities by name, slug,
     or alias-resolved canonical ID."""
     entity = entities.get(ref) or entities.get(slugify(ref))
     if entity is not None:
         return entity
-    for cid in resolve(ref):
-        if cid in entities:
-            return entities[cid]
+    if use_curated_aliases:
+        for cid in resolve(ref):
+            if cid in entities:
+                return entities[cid]
     return None
 
 
-def resolve_extraction(result: ExtractionResult, chunk: Chunk) -> ExtractionOutcome:
+def resolve_extraction(
+    result: ExtractionResult,
+    chunk: Chunk,
+    *,
+    use_curated_aliases: bool = True,
+) -> ExtractionOutcome:
     """Map the LLM's proposals onto canonical entities and validated triples."""
     entities: dict[str, Entity] = {}
     for extracted in result.entities:
-        entity = _canonicalize_entity(extracted)
+        entity = _canonicalize_entity(extracted, use_curated_aliases=use_curated_aliases)
         entities[extracted.name] = entity
         raw_slug = slugify(extracted.name)
         if raw_slug:
@@ -99,8 +115,12 @@ def resolve_extraction(result: ExtractionResult, chunk: Chunk) -> ExtractionOutc
     triples: list[Triple] = []
     rejected = 0
     for extracted in result.triples:
-        subject = _lookup_entity(extracted.subject, entities)
-        object_ = _lookup_entity(extracted.object, entities)
+        subject = _lookup_entity(
+            extracted.subject, entities, use_curated_aliases=use_curated_aliases
+        )
+        object_ = _lookup_entity(
+            extracted.object, entities, use_curated_aliases=use_curated_aliases
+        )
         if subject is None or object_ is None:
             rejected += 1
             continue
@@ -122,8 +142,9 @@ def resolve_extraction(result: ExtractionResult, chunk: Chunk) -> ExtractionOutc
 class FactExtractor:
     """Runs the bounded-retry structured extraction against the LLM adapter."""
 
-    def __init__(self, llm: OpenAICompatibleLLM) -> None:
+    def __init__(self, llm: OpenAICompatibleLLM, *, use_curated_aliases: bool = True) -> None:
         self._llm = llm
+        self._use_curated_aliases = use_curated_aliases
 
     def extract_chunk(self, chunk: Chunk) -> ExtractionOutcome:
         result = self._llm.extract(
@@ -131,4 +152,8 @@ class FactExtractor:
             prompt=prefixed_text(chunk),
             response_model=ExtractionResult,
         )
-        return resolve_extraction(result, chunk)
+        return resolve_extraction(
+            result,
+            chunk,
+            use_curated_aliases=self._use_curated_aliases,
+        )

@@ -1,0 +1,19 @@
+{
+  "environment": {
+    "git": {
+      "commit": "4fc090e527d8d8552f25c4f19bc3d96177c2d6d9",
+      "dirty": true
+    },
+    "server": {
+      "falkordb_numeric_version": 60201,
+      "falkordb_version": "6.2.1",
+      "redis_version": "7.2.4"
+    }
+  },
+  "model": "mlx-community/Qwen3-14B-4bit",
+  "not_publication_ready": true,
+  "provider": "openai_compatible_local",
+  "run_id": "20261215t171513z-602bee4f",
+  "sdk_version": "1.7.1",
+  "track": "local_qwen"
+}
